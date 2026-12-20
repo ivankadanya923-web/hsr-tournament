@@ -1,3 +1,4 @@
+
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "hsr-tournament",
@@ -10,11 +11,24 @@
   },
   "durable_objects": {
     "bindings": [
-      { "name": "DATABASE", "class_name": "DatabaseRoom" }
+      {
+        "name": "DATABASE",
+        "class_name": "DatabaseRoom"
+      },
+      {
+        "name": "PRESENCE",
+        "class_name": "PresenceRoom"
+      }
     ]
   },
   "migrations": [
-    { "tag": "v1", "new_sqlite_classes": ["PresenceRoom"] },
-    { "tag": "v2", "new_sqlite_classes": ["DatabaseRoom"] }
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["PresenceRoom"]
+    },
+    {
+      "tag": "v2",
+      "new_sqlite_classes": ["DatabaseRoom"]
+    }
   ]
 }
